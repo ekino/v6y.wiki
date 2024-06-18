@@ -1,6 +1,6 @@
 # Contribution Guide
 
-## Branch Naming
+## 🌿 Branch Naming
 
 1. Branch names follow this rule:
 
@@ -21,7 +21,7 @@
 
 3. Each enhancement, bug fix, and refactor should focus on a single functionality and a single part of the codebase.
 
-## Commits
+## 💬 Commits
 
 1. Commit messages follow this rule:
 
@@ -63,16 +63,16 @@
 
     **A well-structured git history in a Pull Request is essential for facilitating code review.**
 
-## Pull Requests
+## 🔄 Pull Requests
 
 1. Create a PR template to standardize the format and include essential information. Templates make drafting PRs easier and ensure necessary elements are included.
 
 2. A PR template should include:
-    - **Title (required):** Write a clear and concise title summarizing the purpose of the PR. Use relevant keywords for easy searching.
-    - **Detailed Description (required):** Explain in detail what the PR does, why it is needed, and how it addresses a specific problem.
-    - **Self-validation Checklist (required):** Include a checklist to ensure the PR meets quality standards.
-    - **Contextual Links (optional):** Add links to tracking tickets, previous discussions, or other relevant resources.
-    - **Videos/images (optional):** If possible, show the visual result of the PR.
+    - **✨ Title (required):** Write a clear and concise title summarizing the purpose of the PR. Use relevant keywords for easy searching.
+    - **📄 Detailed Description (required):** Explain in detail what the PR does, why it is needed, and how it addresses a specific problem.
+    - **✅ Self-validation Checklist (required):** Include a checklist to ensure the PR meets quality standards.
+    - **🔗 Contextual Links (optional):** Add links to tracking tickets, previous discussions, or other relevant resources.
+    - **📸 Visuals (optional):** If possible, show the visual result of the PR.
 
 3. The title of a Pull Request follows this rule:
 
