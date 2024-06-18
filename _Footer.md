@@ -1,1 +1,4 @@
-![Vitality (v6y) is a web-based application developed by Ekino, designed to maintain and optimize the health and performance of codebases and applications.](https://github.com/ekino/v6y/blob/main/VitalityLogo.jpeg)
+<img src="https://github.com/ekino/v6y/assets/1331451/82c4957c-c08c-4d8a-af01-2ebe24d2d6de" alt="Vitality (v6y)" />
+
+
+
