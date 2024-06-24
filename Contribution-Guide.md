@@ -14,7 +14,7 @@
     feature/VCA-98/add-code-quality-dashboard
     fix/VCA-101/fix-lighthouse-integration
     evol/VCA-202/improve-security-analysis
-    refacto/ISSUE-12/refactor-dependency-check
+    refactor/ISSUE-12/refactor-dependency-check
     ```
 
 2. A branch should focus on a single type of change: either a feature, a bug fix, an enhancement (evol), or a refactor. Mixing different types of changes in a single branch is not recommended to avoid regressing the entire codebase in case of issues.
