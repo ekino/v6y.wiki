@@ -65,16 +65,9 @@
 
 ## 🔄 Pull Requests
 
-1. Create a PR template to standardize the format and include essential information. Templates make drafting PRs easier and ensure necessary elements are included.
+1. Follow the PR template to standardize the format and include essential information. 
 
-2. A PR template should include:
-    - **✨ Title (required):** Write a clear and concise title summarizing the purpose of the PR. Use relevant keywords for easy searching.
-    - **📄 Detailed Description (required):** Explain in detail what the PR does, why it is needed, and how it addresses a specific problem.
-    - **✅ Self-validation Checklist (required):** Include a checklist to ensure the PR meets quality standards.
-    - **🔗 Contextual Links (optional):** Add links to tracking tickets, previous discussions, or other relevant resources.
-    - **📸 Visuals (optional):** If possible, show the visual result of the PR.
-
-3. The title of a Pull Request follows this rule:
+2. The title of a Pull Request follows this rule:
 
     ```js
     [FEATURE]: for a new feature
@@ -106,6 +99,6 @@
     This PR introduces the initial version of the performance metrics dashboard. It includes integration with Lighthouse for performance data and enhancements for displaying historical data. Fixes data rendering issues and typos in documentation, resolves linting errors, and optimizes data fetching for better performance.
     ```
 
-4. Assign at least one reviewer for each PR. The PR cannot be merged until it is approved by the reviewer. Peer review ensures code quality and helps identify potential issues.
+3. Assign at least one reviewer for each PR. The PR cannot be merged until it is approved by the reviewer. Peer review ensures code quality and helps identify potential issues.
 
-5. Use labels to clearly communicate the status of a PR.
+4. Use labels to clearly communicate the status of a PR.
