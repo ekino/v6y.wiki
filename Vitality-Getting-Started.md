@@ -1,5 +1,3 @@
-# Vitality Getting Started
-
 ## Architecture Overview
 
 Vitality (v6y) is a web-based application developed by Ekino, designed to maintain and optimize the health and performance of codebases and applications. While it is primarily used for Ekino projects, it can also be generalized for use by the wider development community.
