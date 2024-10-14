@@ -1,6 +1,6 @@
 ## Architecture Overview
 
-Vitality (v6y) is a web-based application developed by Ekino, designed to maintain and optimize the health and performance of codebases and applications. While it is primarily used for Ekino projects, it can also be generalized for use by the wider development community.
+Vitality employs a modular architecture with distinct components working together to provide comprehensive code analysis:
 
 ```js
 ┌──────────────────┐       ┌───────────────────────┐
@@ -39,11 +39,16 @@ Vitality (v6y) is a web-based application developed by Ekino, designed to mainta
 
 ````
 
-- **Frontend**: The Frontend (IHM) is responsible for the user interface that interacts directly with users, providing a rich and dynamic user experience. It fetches data from the BFF (Backend for Frontend) via GraphQL queries and displays it to the user. This module represents the client-side of an application, such as a dashboard or a content management system.
-- **Frontend (BO) (Back Office)**: is designed to manage static data such as help messages, notifications, FAQs, and other administrative content.
-- **BFF (R/W)**: serves as middleware between the frontend (both IHM and BO) and the backend (database/persistence layer). It optimizes data access by providing an abstraction layer, aggregating, and transforming data before sending it to the frontends via GraphQL.
-- **BFB Main Analyzer**: acts as the central brain of the system, responsible for triggering and coordinating all code auditors such as Lighthouse (for performance), Lint (for code quality), and code duplication checks. It ensures that every application in the system adheres to predefined standards and best practices.
-- **BFB Frontend Auditor**: focuses on ensuring frontend code quality, performance, accessibility, and security standards by running tools such as Lighthouse, Axe, and Dependabot.
+* **Frontend (IHM)**: The main user interface where you interact with Vitality, view reports, and manage your projects. (Built with React, Next.js, and GraphQL)
+* **Frontend (BO)**: A back-office interface for managing static data and application settings. (Built with React, Next.js, Refine, and GraphQL)
+* **BFF (GraphQL, Node.js)**: The Backend for Frontend acts as an intermediary between the frontends and the backend, optimizing data access and communication using GraphQL.
+* **Persistence (PSQL)**: The database used to store audit results and application data.
+* **BFB Main Analyzer**: The central component that orchestrates the auditing process. It triggers the BFB Frontend Auditor and other auditors based on code changes and configuration.
+* **BFB Frontend Auditor**: This module specifically focuses on analyzing frontend code using a variety of tools:
+  * **ESLint**: Checks for code style and quality issues.
+  * **SonarQube**: Performs static code analysis to identify potential bugs and vulnerabilities.
+  * **Lighthouse**: Audits website performance, accessibility, best practices, and SEO.
+  * **Other Tools**: May include additional tools for security analysis, code duplication checks, and more.
 
 
 The BFB Main Analyzer interacts with code repositories (Github or Gitlab) to monitor code changes (such as commits, merges, or pull requests):
