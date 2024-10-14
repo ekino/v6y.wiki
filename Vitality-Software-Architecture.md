@@ -1,20 +1,16 @@
 # Vitality Software Architecture
 
 ## Overview
-Vitality is a comprehensive software tool designed to analyze and optimize the health and performance of codebases and applications. This project is organized as a monorepo, managed by NX and PNPM, and consists of the following modules:
 
-- **vitality-main-analyzer**: A Node.js module responsible for analyzing the main aspects of the codebase and storing the results in a MongoDB database.
-- **vitality-frontend-analyzer**: A Node.js module focused on analyzing frontend code and storing the results in a MongoDB database.
-- **vitality-bff**: A GraphQL backend-for-frontend (BFF) that aggregates data from the MongoDB database and serves it to the frontend. It is read-only from the database.
-- **vitality-frontend**: A Next.js frontend application that communicates exclusively with the BFF for data.
+Vitality (v6y) is a web-based application developed by Ekino, designed to maintain and optimize the health and performance of codebases and applications. While it is primarily used for Ekino projects, it can also be generalized for use by the wider development community.
 
 ## Architecture
 
-```plaintext
+```js
 ┌──────────────────┐       ┌───────────────────────┐
 │                  │       │                       │
-│  vitality-       │       │  vitality-frontend-   │
-│  main-analyzer   │──────▶│  analyzer             │
+│  BFB Main        │       │  BFB Frontend         │
+│  Analyzer        │──────▶│  Auditor              │
 │                  │       │                       │
 └──────────────────┘       └───────────────────────┘
        │                          │
@@ -22,7 +18,7 @@ Vitality is a comprehensive software tool designed to analyze and optimize the h
        ▼                          ▼
 ┌────────────────────────────────────────┐
 │                                        │
-│              MongoDB                   │
+│              Persistence               │
 │                                        │
 └────────────────────────────────────────┘
        ▲                          ▲
@@ -30,46 +26,125 @@ Vitality is a comprehensive software tool designed to analyze and optimize the h
        │                          │
 ┌──────┴──────────────────────────┴──────┐
 │                                        │
-│             vitality-bff               │
-│               (GraphQL)                │
+│             BFF (R/W)                  │
+│             (GraphQL, Node.js)         │
 │                                        │
 └────────────────────────────────────────┘
-                    ▲
-                    │
-                    │
-                    ▼
-          ┌───────────────────┐
-          │                   │
-          │ vitality-frontend │
-          │    (NextJS)       │
-          │                   │
-          └───────────────────┘
+         ▲                  ▲
+         │                  │
+         │                  │
+         ▼                  ▼
+    ┌───────────────────┐  ┌──────────────────────────┐
+    │                   │  │                          │
+    │ Frontend (IHM)    │  │ Frontend (BO)            │
+    │ (React, GraphQL)  │  │ (React, GraphQL, Refine) │
+    │                   │  │                          │
+    └───────────────────┘  └──────────────────────────┘
+
+````
+
+- **Frontend**: The Frontend (IHM) is responsible for the user interface that interacts directly with users, providing a rich and dynamic user experience. It fetches data from the BFF (Backend for Frontend) via GraphQL queries and displays it to the user. This module represents the client-side of an application, such as a dashboard or a content management system.
+- **Frontend (BO) (Back Office)**: is designed to manage static data such as help messages, notifications, FAQs, and other administrative content.
+- **BFF (R/W)**: serves as middleware between the frontend (both IHM and BO) and the backend (database/persistence layer). It optimizes data access by providing an abstraction layer, aggregating, and transforming data before sending it to the frontends via GraphQL.
+- **BFB Main Analyzer**: acts as the central brain of the system, responsible for triggering and coordinating all code auditors such as Lighthouse (for performance), Lint (for code quality), and code duplication checks. It ensures that every application in the system adheres to predefined standards and best practices.
+- **BFB Frontend Auditor**: focuses on ensuring frontend code quality, performance, accessibility, and security standards by running tools such as Lighthouse, Axe, and Dependabot.
+
+
+The BFB Main Analyzer interacts with code repositories (Github or Gitlab) to monitor code changes (such as commits, merges, or pull requests):
+
+```
+┌──────────────────┐       ┌──────────────────────────┐
+│                  │       │                          │
+│  GitHub          │       │  GitLab                  │
+│  Repository      │       │  Repository              │
+│                  │       │                          │
+└──────────────────┘       └──────────────────────────┘
+       ▲                          ▲
+       │                          │
+       │                          │
+       └──────────────┬───────────┘
+                      │
+                      ▼
+          ┌───────────────────────────┐
+          │                           │
+          │  BFB Main Analyzer        │
+          │  (Triggers frontend       │
+          │  auditor after interacting│
+          │  with repositories)       │
+          │                           │
+          └───────────────────────────┘
+                      │
+                      ▼
+          ┌───────────────────────────┐
+          │                           │
+          │  Launches BFB Frontend    │
+          │  Auditor for further      │
+          │  analysis                 │
+          │                           │
+          └───────────────────────────┘
 ```
 
-## Module Descriptions
+It triggers different code auditors like **BFB Frontend Auditor** to perform deeper analysis and auditing of the frontend code.
 
-### vitality-main-analyzer
-This module is responsible for performing comprehensive analyses on the main codebase. It runs various checks and evaluations, and stores the results in a MongoDB database.
+The Frontend Auditor, after being launched by the BFB Main Analyzer, it runs various auditing tools to analyze the frontend code:
 
-### vitality-frontend-analyzer
-This module focuses on analyzing the frontend code. It runs checks specific to frontend technologies and frameworks, and stores the results in a MongoDB database.
+```
+┌────────────────────────────┐
+│                            │
+│   BFB Frontend Auditor     │
+│   (Launched by Main        │
+│   Analyzer)                │
+│                            │
+└───────────────┬────────────┘
+                │
+    ┌───────────┴─────────────┐
+    ▼                         ▼
+┌──────────────────┐    ┌────────────────────┐
+│                  │    │                    │
+│  ESLint          │    │  SonarQube         │
+│  (Linting)       │    │  (Code Quality)    │
+│                  │    │                    │
+└──────────────────┘    └────────────────────┘
+         │                         │
+         ▼                         ▼
+    ┌─────────────────────┐    ┌──────────────────┐
+    │                     │    │                  │
+    │  Lighthouse         │    │ Other Tools      │
+    │  (Performance Audit)│    │ (Security, etc.) │
+    │                     │    │                  │
+    └─────────────────────┘    └──────────────────┘
+                │
+                ▼
+        ┌─────────────────────────┐
+        │                         │
+        │  Generates Reports for  │
+        │  Developers/Administrators │
+        │                         │
+        └─────────────────────────┘
+```
 
-### vitality-bff
-The backend-for-frontend (BFF) is a GraphQL server that aggregates data from the MongoDB database and serves it to the frontend. It provides a read-only interface to the data, ensuring that all data retrieval is consistent and efficient.
-
-### vitality-frontend
-This Next.js application serves as the user interface for Vitality. It communicates exclusively with the BFF to retrieve data and display insights to users.
+Once the auditing tools have completed their checks, the BFB Frontend Auditor generates various reports for developers or administrators, summarizing the findings for further action. Reports are saved on database for further displaying by the frontend.
 
 ## Getting Started
 
-### Prerequisites
+### Main used technologies
 
 #### Frontend
 - [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
 - [React](https://reactjs.org/)
-- [Chakra UI](https://chakra-ui.com/)
+- [Antd](https://ant.design/)
+- [Next.js](https://nextjs.org/)
+- [TanStack Query](https://tanstack.com/query/latest)
+
+#### Frontend Back Office
+- [Node.js](https://nodejs.org/)
+- [PNPM](https://pnpm.io/)
+- [NX](https://nx.dev/)
+- [React](https://reactjs.org/)
+- [Antd](https://ant.design/)
+- [Refine](https://refine.dev/)
 - [Next.js](https://nextjs.org/)
 - [TanStack Query](https://tanstack.com/query/latest)
 
@@ -77,7 +152,8 @@ This Next.js application serves as the user interface for Vitality. It communica
 - [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
-- [MongoDB](https://www.mongodb.com/)
+- [PSQL](https://www.postgresql.org/)
+- [pgadmin 4](https://www.pgadmin.org/)
 - [pm2](https://pm2.keymetrics.io/)
 - [nodemon](https://www.npmjs.com/package/nodemon)
 - [express](https://expressjs.com/)
@@ -85,14 +161,22 @@ This Next.js application serves as the user interface for Vitality. It communica
 
 ### Installation
 
+#### Prerequisite
+
+1. Install `PSQL` for your OS.
+2. Install `pgadmin 4`for your OS.
+3. Install `Node.js`.
+
+#### Installation
+
 1. Clone the repository:
     ```bash
-    git clone https://github.com/yourusername/vitality.git
+    git clone https://github.com/ekino/v6y.git
     ```
 
 2. Navigate to the project directory:
     ```bash
-    cd vitality
+    cd v6y
     ```
 
 3. Install dependencies using PNPM:
@@ -100,19 +184,19 @@ This Next.js application serves as the user interface for Vitality. It communica
     pnpm install
     ```
 
-### Running the Application
+This will install the dependencies of the different mono-repo modules.
 
-1. Start the MongoDB database.
+#### Running the Application
 
-2. Run the NX build for all modules:
-    ```bash
-    TODO
-    ```
+1. Start the PSQL database.
+2. You can use the Dev database or create your own copy.
+3. To create your own copy, you should start `v6y-front-bo` and `v6y-bff` to add your application to the list of applications. 
 
-3. Start each module:
-    ```bash
-    TODO
-    ```
+Then you should start `v6y-bfb-frontend-auditor` before `v6y-bfb-main-analyzer`. `v6y-bfb-main-analyzer` will launch `v6y-bfb-frontend-auditor` to start analysis and fill the database.
+
+If the database is ready, you can stop `v6y-bfb-frontend-auditor` and `v6y-bfb-main-analyzer` and continues to next steps.  
+
+4. To start the frontend you should launch `v6y-front`.
 
 ### Contribution Guide
 For details on how to contribute, please refer to the [Contribution Guide](https://github.com/ekino/v6y/wiki/Contribution-Guide).
