@@ -1,10 +1,8 @@
-# Vitality Software Architecture
+# Vitality Getting Started
 
-## Overview
+## Architecture Overview
 
 Vitality (v6y) is a web-based application developed by Ekino, designed to maintain and optimize the health and performance of codebases and applications. While it is primarily used for Ekino projects, it can also be generalized for use by the wider development community.
-
-## Architecture
 
 ```js
 ┌──────────────────┐       ┌───────────────────────┐
@@ -198,7 +196,7 @@ If the database is ready, you can stop `v6y-bfb-frontend-auditor` and `v6y-bfb-m
 
 4. To start the frontend you should launch `v6y-front`.
 
-### Contribution Guide
+## Contribution Guide
 For details on how to contribute, please refer to the [Contribution Guide](https://github.com/ekino/v6y/wiki/Contribution-Guide).
 
 ## License
