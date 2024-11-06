@@ -164,9 +164,28 @@ Once the auditing tools have completed their checks, the BFB Frontend Auditor ge
 
 #### Prerequisite
 
-1. Install `PSQL` for your OS.
-2. Install `pgadmin 4`for your OS.
-3. Install `Node.js`.
+1. Install `PSQL` for your [OS](https://postgresapp.com/downloads.html).
+2. Install `pgadmin 4`for your [OS](https://www.pgadmin.org/download/).
+3. Install `Node.js` (min **22.2.0**).
+
+#### Database configure
+
+1. Create role in PSQL:
+  - Open terminal and type `psql`.
+  - type `\du` to see existant roles.
+  - if `your name` does not exist in role, create a role with `your name`: `CREATE ROLE "your_name" LOGIN PASSWORD 'your_password';`
+  - if `postgres` does not exist in role, create a role with `postgres` as super user: `CREATE ROLE postgres;`
+
+2. Open `pgadmin 4` and create new connection:
+<img width="469" alt="image" src="https://github.com/user-attachments/assets/2da81930-89ea-4e87-afcd-f8e94e1639af">
+
+As name, you can use: `v6y_database`: 
+<img width="712" alt="image" src="https://github.com/user-attachments/assets/dc902200-46f9-48e1-8ca5-6e2aae2ec7e4">
+
+As hostname, you should use `localhost`:
+<img width="709" alt="image" src="https://github.com/user-attachments/assets/b6ca59f7-df77-4cff-94bf-c9ab9b369a9a">
+
+https://www.codementor.io/@engineerapart/getting-started-with-postgresql-on-mac-osx-are8jcopb
 
 #### Installation
 
