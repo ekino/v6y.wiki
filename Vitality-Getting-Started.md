@@ -187,6 +187,9 @@ As hostname, you should use `localhost`:
 
 https://www.codementor.io/@engineerapart/getting-started-with-postgresql-on-mac-osx-are8jcopb
 
+
+Possible error: **update path**
+
 #### Installation
 
 1. Clone the repository:
