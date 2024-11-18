@@ -282,15 +282,15 @@ cd src/v6y-front-bo
 pnpm dev
 ```
 
-3. If you'll work on the **backend part only**, you need to start `v6y-bfb-main-analyzer`, `v6y-bfb-frontend-auditor` and `v6y-bff` only:
+3. If you'll work on the **backend part only**, you need to start  `v6y-bfb-frontend-auditor` then `v6y-bfb-main-analyzer` then `v6y-bff` only:
 
 ```
-cd src/v6y-bfb-main-analyzer
+cd src/v6y-bfb-frontend-auditor
 pnpm start:dev
 ```
 
 ```
-cd src/v6y-bfb-frontend-auditor
+cd src/v6y-bfb-main-analyzer
 pnpm start:dev
 ```
 
