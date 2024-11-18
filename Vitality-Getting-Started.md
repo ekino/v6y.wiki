@@ -258,7 +258,7 @@ GITHUB_PRIVATE_TOKEN=your_github_readonly_token
 
 #### Running the Application
 
-1. If you'll work on the **Frontend part only**, you need to start `v6y-front` and `v6y-bff` only:
+##### If you'll work on the **Frontend part only**, you need to start `v6y-front` and `v6y-bff` only:
 
 ```
 cd src/v6y-bff
@@ -270,7 +270,7 @@ cd src/v6y-front
 pnpm dev
 ```
 
-2. If you'll work on the **Frontend-BO part only**, you need to start `v6y-front-bo` and `v6y-bff` only:
+##### If you'll work on the **Frontend-BO part only**, you need to start `v6y-front-bo` and `v6y-bff` only:
 
 ```
 cd src/v6y-bff
@@ -282,7 +282,7 @@ cd src/v6y-front-bo
 pnpm dev
 ```
 
-3. If you'll work on the **backend part only**, you need to start  `v6y-bfb-frontend-auditor` then `v6y-bfb-main-analyzer` then `v6y-bff` only:
+##### If you'll work on the **backend part only**, you need to start  `v6y-bfb-frontend-auditor` then `v6y-bfb-main-analyzer` then `v6y-bff` only:
 
 ```
 cd src/v6y-bfb-frontend-auditor
@@ -303,7 +303,7 @@ pnpm start:dev
 
 **⚫ You have the possibility to develop on the frontend part only, backend part only or both.**
 
-4. To have initial data on the database, you can import this [tar file](https://github.com/ekino/v6y/blob/main/database/v6y_database) on your database:
+##### To have initial data on the database, you can import this [tar file](https://github.com/ekino/v6y/blob/main/database/v6y_database) on your database:
 
 <img width="502" alt="image" src="https://github.com/user-attachments/assets/bc2a7d22-bbb1-44a3-adaa-d6effcc971e1">
 
@@ -313,7 +313,6 @@ pnpm start:dev
 
 ## Contribution Guide
 For details on how to contribute, please refer to the [Contribution Guide](https://github.com/ekino/v6y/wiki/Contribution-Guide).
-
 
 ***
 
