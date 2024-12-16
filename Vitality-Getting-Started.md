@@ -242,6 +242,8 @@ PSQL_DB_USER=your_name (create in the "Database configure" step)
 PSQL_DB_PASSWORD=your_password (create in the "Database configure" step)
 PSQL_DB_PORT=
 
+JWT_SECRET=secret_token
+
 GITLAB_PRIVATE_TOKEN=gitlab_ekino_readonly_token
 GITHUB_PRIVATE_TOKEN=your_github_readonly_token
 ``` 
