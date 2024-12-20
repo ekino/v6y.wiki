@@ -1,8 +1,6 @@
-## Getting Started
+## Main used technologies
 
-### Main used technologies
-
-#### Frontend
+### Frontend
 - [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
@@ -11,7 +9,7 @@
 - [Next.js](https://nextjs.org/)
 - [TanStack Query](https://tanstack.com/query/latest)
 
-#### Frontend Back Office
+### Frontend Back Office
 - [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
@@ -21,7 +19,7 @@
 - [Next.js](https://nextjs.org/)
 - [TanStack Query](https://tanstack.com/query/latest)
 
-#### Backend
+### Backend
 - [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
@@ -35,15 +33,15 @@
 
 ***
 
-### Installation
+## Installation
 
-#### Prerequisite
+### Prerequisite
 
 1. Install `PSQL` for your [OS](https://postgresapp.com/downloads.html).
 2. Install `pgadmin 4`for your [OS](https://www.pgadmin.org/download/).
 3. Install `Node.js` (min version **22.2.0**).
 
-#### Database configure
+### Database configure
 
 **1. Create role in PSQL:**
   - Open terminal and type `psql`.
@@ -82,7 +80,7 @@ export PATH=/xxx/PostgreSQL/xxx/bin:$PATH
 
 📍 `/xxx/PostgreSQL/xxx/bin` is the path to PostgreSQL `bin`directory.
 
-#### Project Installation
+### Project Installation
 
 **1. Clone the repository:**
     ```bash
@@ -126,7 +124,7 @@ GITHUB_PRIVATE_TOKEN=your_github_readonly_token
 
 <img width="1206" alt="image" src="https://github.com/user-attachments/assets/da7679a9-cd9c-4a28-9363-fd0791d328e6">
 
-#### Running the Application
+### Running the Application
 
 ##### If you'll work on the **Frontend part only**, you need to start `v6y-front` and `v6y-bff` only:
 
@@ -188,7 +186,6 @@ For details on how to contribute, please refer to the [Contribution Guide](https
 
 ## License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 
 ***
 
