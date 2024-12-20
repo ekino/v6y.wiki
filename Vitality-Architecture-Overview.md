@@ -1,5 +1,3 @@
-## Architecture Overview
-
 Vitality employs a modular architecture with distinct components working together to provide comprehensive code analysis:
 
 ```js
