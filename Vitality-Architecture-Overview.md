@@ -1,6 +1,6 @@
 # Vitality Architecture Overview
 
-Vitality employs a modular architecture with distinct components working together to provide comprehensive code analysis:
+Vitality leverages a modular architecture, where each component works in harmony to deliver efficient and comprehensive code analysis. The system is designed to ensure scalability, maintainability, and seamless integration with repositories.
 
 ```plaintext
 ┌──────────────────┐       ┌───────────────────────┐
@@ -56,6 +56,8 @@ Vitality employs a modular architecture with distinct components working togethe
 
 ## Interaction with Repositories
 
+Vitality integrates seamlessly with Git-based repositories like GitHub and GitLab to monitor code changes, trigger analyses, and provide actionable feedback.
+
 ```
 ┌──────────────────┐       ┌──────────────────────────┐
 │                  │       │                          │
@@ -89,6 +91,8 @@ Vitality employs a modular architecture with distinct components working togethe
 ```
 
 ## Auditing Workflow
+
+The auditing workflow begins with the BFB Main Analyzer, which delegates specific tasks to the BFB Auditors. These auditors run various tools to evaluate code quality, performance, and compliance.
 
 ```
 ┌────────────────────────────┐
@@ -127,5 +131,6 @@ Vitality employs a modular architecture with distinct components working togethe
 
 ## Reporting and Persistence
 
-* Once the auditing tools have completed their checks, the BFB Auditors generate various reports summarizing the findings for further action.
-* Reports are saved in the database and displayed through the frontend for developers and administrators.
+* **Reports Generation:** After completing the audits, the BFB Auditors generate detailed reports that summarize findings, highlight critical issues, and suggest improvements.
+* **Persistence:** Reports are stored in the database for easy access and retrieval.
+* **Frontend Display:** Developers and administrators can view these reports through the frontend interfaces.
