@@ -1,9 +1,11 @@
+# Vitality Architecture Overview
+
 Vitality employs a modular architecture with distinct components working together to provide comprehensive code analysis:
 
-```js
+```plaintext
 ┌──────────────────┐       ┌───────────────────────┐
 │                  │       │                       │
-│  BFB Main        │       │  BFB *Auditor         │
+│  BFB Main        │       │  BFB *Auditors        │
 │  Analyzer        │──────▶│                       │
 │                  │       │                       │
 └──────────────────┘       └───────────────────────┘
@@ -34,21 +36,25 @@ Vitality employs a modular architecture with distinct components working togethe
     │ (React, GraphQL)  │  │ (React, GraphQL, Refine) │
     │                   │  │                          │
     └───────────────────┘  └──────────────────────────┘
+```
 
-````
+## Component Descriptions
 
-* **Frontend (IHM)**: The main user interface where you interact with Vitality, view reports, and manage your projects. (Built with React, Next.js, and GraphQL)
-* **Frontend (BO)**: A back-office interface for managing static data and application settings. (Built with React, Next.js, Refine, and GraphQL)
-* **BFF (GraphQL, Node.js)**: The Backend for Frontend acts as an intermediary between the frontends and the backend, optimizing data access and communication using GraphQL.
+* **Frontend (IHM)**: The main user interface where you interact with Vitality, view reports, and manage your projects. 
+  - Built with React, Next.js, and GraphQL.
+* **Frontend (BO)**: A back-office interface for managing static data and application settings. 
+  - Built with React, Next.js, Refine, and GraphQL.
+* **BFF (GraphQL, Node.js)**: The Backend for Frontend acts as an intermediary between the frontends and the backend (BFB), optimizing data access and communication using GraphQL.
 * **Persistence (PSQL)**: The database used to store audit results and application data.
-* **BFB Main Analyzer**: The central component that orchestrates the auditing process. It triggers the BFB Frontend Auditor and other auditors based on code changes and configuration.
-* ***Auditor**: These modules focuses on analyzing code (statically and dynamically) using a variety of tools:
-  * **ESLint**: Checks for code style and quality issues.
-  * **SonarQube**: Performs static code analysis to identify potential bugs and vulnerabilities.
-  * **Lighthouse**: Audits website performance, accessibility, best practices, and SEO.
-  * **Other Tools**: May include additional tools for security analysis, code duplication checks, and more.
+* **BFB Main Analyzer**: The central component that orchestrates the auditing process. It triggers the BFB *Auditors based on code changes and configuration.
+* **BFB Auditors**: These modules focus on analyzing code (statically and dynamically) using a variety of tools:
+  - **ESLint**: Checks for code style and quality issues.
+  - **SonarQube**: Performs static code analysis to identify potential bugs and vulnerabilities.
+  - **Lighthouse**: Audits website performance, accessibility, best practices, and SEO.
+  - **Other Tools**: May include additional tools for security analysis, code duplication checks, and more.
 
-The BFB Main Analyzer interacts with code repositories (Github or Gitlab) to monitor code changes (such as commits, merges, or pull requests):
+
+## Interaction with Repositories
 
 ```
 ┌──────────────────┐       ┌──────────────────────────┐
@@ -66,8 +72,8 @@ The BFB Main Analyzer interacts with code repositories (Github or Gitlab) to mon
           ┌───────────────────────────┐
           │                           │
           │  BFB Main Analyzer        │
-          │  (Triggers frontend       │
-          │  auditor after interacting│
+          │  (Triggers BFB            │
+          │  auditors after interacting│
           │  with repositories)       │
           │                           │
           └───────────────────────────┘
@@ -75,16 +81,14 @@ The BFB Main Analyzer interacts with code repositories (Github or Gitlab) to mon
                       ▼
           ┌───────────────────────────┐
           │                           │
-          │  Launches BFB Frontend    │
-          │  Auditor for further      │
+          │  Launches BFB             │
+          │  auditors for further     │
           │  analysis                 │
           │                           │
           └───────────────────────────┘
 ```
 
-It triggers different code auditors to perform deeper analysis and auditing of the JavaScript/TypeScript code.
-
-The different Auditors, after being launched by the BFB Main Analyzer, they run various auditing tools to analyze the code (statically and dynamically):
+## Auditing Workflow
 
 ```
 ┌────────────────────────────┐
@@ -121,7 +125,7 @@ The different Auditors, after being launched by the BFB Main Analyzer, they run 
         └─────────────────────────┘
 ```
 
-Once the auditing tools have completed their checks, the BFB Frontend Auditor generates various reports for developers or administrators, summarizing the findings for further action. Reports are saved on database for further displaying by the frontend.
+## Reporting and Persistence
 
-
-***
+* Once the auditing tools have completed their checks, the BFB Auditors generate various reports summarizing the findings for further action.
+* Reports are saved in the database and displayed through the frontend for developers and administrators.
