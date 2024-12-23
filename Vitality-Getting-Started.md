@@ -177,6 +177,26 @@ Access the playground at `http://localhost:4001/v6y/graphql` for testing queries
 
 - To load initial data, import the [tar file](https://github.com/ekino/v6y/blob/main/database/v6y_database) into your PostgreSQL database.
 
+
+- To use the Front, Front-BO, or query the BFF, you will need an account. You must first create a superadmin in the database. Once the superadmin is set up, you can create additional accounts through the Back Office:  
+  **Note:** The password for the 'superadmin' account is hashed using bcrypt (salt rounds: 10). Use the following SQL command to insert the 
+  superadmin account into the database:  
+
+  ```sql
+  INSERT INTO accounts (username, email, password, role, created_at, updated_at, applications)
+  VALUES (
+    'superadmin', 
+    'superadmin@example.com', 
+    '$2a$10$fSDUAlp4s8gJNc7HtZdMdeevQHAyRgCy6knbL1QQz3pHstXSbWm0W', 
+    'SUPERADMIN', 
+    NOW(), 
+    NOW(), 
+    ARRAY[]::integer[]
+  );
+  ```
+
+- For each query sent to the BFF, you must include a Bearer token in the `Authorization` header. You can obtain this token by using the login query.  
+
 ---
 
 ## Contribution Guide
