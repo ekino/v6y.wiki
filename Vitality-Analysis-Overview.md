@@ -1,5 +1,3 @@
-# Vitality Analysis Overview
-
 This document provides an overview of the various analyses performed by Vitality to ensure high code quality, performance, and operational efficiency.
 
 ## Analyses Performed
