@@ -1,3 +1,4 @@
+
 # Vitality Architecture Overview
 
 Vitality leverages a modular architecture, where each component works in harmony to deliver efficient and comprehensive code analysis. The system is designed to ensure scalability, maintainability, and seamless integration with repositories.
@@ -40,25 +41,39 @@ Vitality leverages a modular architecture, where each component works in harmony
 
 ## Component Descriptions
 
-* **Frontend (IHM)**: The main user interface where you interact with Vitality, view reports, and manage your projects. 
+- **Frontend (IHM):** The main user interface where you interact with Vitality, view reports, and manage your projects.
   - Built with React, Next.js, and GraphQL.
-* **Frontend (BO)**: A back-office interface for managing static data and application settings. 
+- **Frontend (BO):** A back-office interface for managing static data and application settings.
   - Built with React, Next.js, Refine, and GraphQL.
-* **BFF (GraphQL, Node.js)**: The Backend for Frontend acts as an intermediary between the frontends and the backend (BFB), optimizing data access and communication using GraphQL.
-* **Persistence (PSQL)**: The database used to store audit results and application data.
-* **BFB Main Analyzer**: The central component that orchestrates the auditing process. It triggers the BFB *Auditors based on code changes and configuration.
-* **BFB Auditors**: These modules focus on analyzing code (statically and dynamically) using a variety of tools:
-  - **ESLint**: Checks for code style and quality issues.
-  - **SonarQube**: Performs static code analysis to identify potential bugs and vulnerabilities.
-  - **Lighthouse**: Audits website performance, accessibility, best practices, and SEO.
-  - **Other Tools**: May include additional tools for security analysis, code duplication checks, and more.
+- **BFF (GraphQL, Node.js):** The Backend for Frontend acts as an intermediary between the frontends and the backend (BFB), optimizing data access and communication using GraphQL.
+- **Persistence (PSQL):** The database used to store audit results and application data.
+- **BFB Main Analyzer:** The central component that orchestrates the auditing process. It triggers the BFB *Auditors based on code changes and configuration.
+- **BFB Auditors:** These modules focus on analyzing code (statically and dynamically) using a variety of tools:
+  - **ESLint:** Checks for code style and quality issues.
+  - **SonarQube:** Performs static code analysis to identify potential bugs and vulnerabilities.
+  - **Lighthouse:** Audits website performance, accessibility, best practices, and SEO.
+  - **Other Tools:** May include additional tools for security analysis, code duplication checks, and more.
 
+## Existing Auditors
+
+### Available BFB Auditors
+
+1. **v6y-bfb-static-code-auditor:** Focuses on:
+   - Code complexity
+   - Coupling and modularity
+   - Duplication detection
+   - Security vulnerabilities
+   - Dependency analysis
+2. **v6y-bfb-devops-auditor:** Evaluates:
+   - DevOps metrics, including DORA metrics
+3. **v6y-bfb-url-dynamic-auditor:** Conducts analyses based on URL inputs, such as:
+   - Lighthouse performance and accessibility audits
 
 ## Interaction with Repositories
 
 Vitality integrates seamlessly with Git-based repositories like GitHub and GitLab to monitor code changes, trigger analyses, and provide actionable feedback.
 
-```
+```plaintext
 ┌──────────────────┐       ┌──────────────────────────┐
 │                  │       │                          │
 │  GitHub          │       │  GitLab                  │
@@ -94,7 +109,7 @@ Vitality integrates seamlessly with Git-based repositories like GitHub and GitLa
 
 The auditing workflow begins with the BFB Main Analyzer, which delegates specific tasks to the BFB Auditors. These auditors run various tools to evaluate code quality, performance, and compliance.
 
-```
+```plaintext
 ┌────────────────────────────┐
 │                            │
 │   BFB *Auditors            │
@@ -131,6 +146,6 @@ The auditing workflow begins with the BFB Main Analyzer, which delegates specifi
 
 ## Reporting and Persistence
 
-* **Reports Generation:** After completing the audits, the BFB Auditors generate detailed reports that summarize findings, highlight critical issues, and suggest improvements.
-* **Persistence:** Reports are stored in the database for easy access and retrieval.
-* **Frontend Display:** Developers and administrators can view these reports through the frontend interfaces.
+- **Reports Generation:** After completing the audits, the BFB Auditors generate detailed reports that summarize findings, highlight critical issues, and suggest improvements.
+- **Persistence:** Reports are stored in the database for easy access and retrieval.
+- **Frontend Display:** Developers and administrators can view these reports through the frontend interfaces.
