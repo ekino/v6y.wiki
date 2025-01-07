@@ -1,6 +1,3 @@
-
-# Vitality Architecture Overview
-
 Vitality leverages a modular architecture, where each component works in harmony to deliver efficient and comprehensive code analysis. The system is designed to ensure scalability, maintainability, and seamless integration with repositories.
 
 ```plaintext
@@ -56,7 +53,7 @@ Vitality leverages a modular architecture, where each component works in harmony
 
 ## Existing Auditors
 
-### Available BFB Auditors
+Available BFB Auditors:
 
 1. **v6y-bfb-static-code-auditor:** Focuses on:
    - Code complexity
