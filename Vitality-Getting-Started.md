@@ -136,7 +136,7 @@ pnpm start:dev
 ```
 ```bash
 cd src/v6y-front
-pnpm dev
+pnpm start:dev
 ```
 
 #### **Frontend Back Office (BO) Only**
@@ -147,7 +147,7 @@ pnpm start:dev
 ```
 ```bash
 cd src/v6y-front-bo
-pnpm dev
+pnpm start:dev
 ```
 
 #### **Backend Only**
