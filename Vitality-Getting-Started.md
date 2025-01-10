@@ -106,7 +106,7 @@ CREATE ROLE "john_dupon" LOGIN PASSWORD 'awesome_password';
 This installs dependencies for all monorepo modules.
 
 **4. Configure Environment Variables:**
-- In the `v6y-commons` directory, create a `.env` file with the following content:
+- In the different backend directories (bff and bfb-*), create a `.env` file with the following content:
     ```env
     PSQL_DB_HOST=127.0.0.1
     PSQL_DB_NAME=postgres
@@ -129,24 +129,24 @@ This installs dependencies for all monorepo modules.
 ### Running the Application
 
 #### **Frontend Only**
-To start the **Frontend** (`v6y-front`) and **Backend for Frontend** (`v6y-bff`):
+To start the **Frontend** (`v6y-apps/front`) and **Backend for Frontend** (`v6y-apps/bff`):
 ```bash
-cd src/v6y-bff
+cd v6y-apps/bff
 pnpm start:dev
 ```
 ```bash
-cd src/v6y-front
+cd v6y-apps/front
 pnpm start:dev
 ```
 
 #### **Frontend Back Office (BO) Only**
 To start the **Frontend-BO** (`v6y-front-bo`) and **Backend for Frontend** (`v6y-bff`):
 ```bash
-cd src/v6y-bff
+cd v6y-apps/bff
 pnpm start:dev
 ```
 ```bash
-cd src/v6y-front-bo
+cd v6y-apps/front-bo
 pnpm start:dev
 ```
 
@@ -154,17 +154,17 @@ pnpm start:dev
 To start:
 1. **Frontend Auditor**:
    ```bash
-   cd src/v6y-bfb-frontend-auditor
+   cd v6y-apps/bfb-frontend-auditor
    pnpm start:dev
    ```
 2. **Main Analyzer**:
    ```bash
-   cd src/v6y-bfb-main-analyzer
+   cd v6y-apps/bfb-main-analyzer
    pnpm start:dev
    ```
 3. **Backend for Frontend (BFF)**:
    ```bash
-   cd src/v6y-bff
+   cd v6y-apps/bff
    pnpm start:dev
    ```
 
