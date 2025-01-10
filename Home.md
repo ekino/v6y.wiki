@@ -1,5 +1,3 @@
-# Welcome to the Vitality v6y Wiki
-
 ## 🌟 Overview
 Welcome to the **Vitality v6y** project! This wiki serves as a central hub for all the information you need to contribute, understand, and get the most out of Vitality v6y.
 
