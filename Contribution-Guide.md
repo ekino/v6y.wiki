@@ -1,5 +1,3 @@
-# Contribution Guide
-
 ## 🌿 Branch Naming
 
 1. Branch names follow this rule:
