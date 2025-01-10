@@ -1,6 +1,3 @@
-
-# Vitality Project Documentation
-
 This document provides a comprehensive guide to setting up, installing, and working on the **Vitality** project. Follow the instructions below to get started.
 
 ---
