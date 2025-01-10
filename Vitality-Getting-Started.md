@@ -152,9 +152,9 @@ pnpm start:dev
 
 #### **Backend Only**
 To start:
-1. **Frontend Auditor**:
+1. **Static Code Auditor**:
    ```bash
-   cd v6y-apps/bfb-frontend-auditor
+   cd v6y-apps/bfb-static-code-auditor
    pnpm start:dev
    ```
 2. **Main Analyzer**:
