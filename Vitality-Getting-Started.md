@@ -103,7 +103,7 @@ CREATE ROLE "john_dupon" LOGIN PASSWORD 'awesome_password';
 This installs dependencies for all monorepo modules.
 
 **4. Configure Environment Variables:**
-- In these directories: **`v6y-libs/core-logic, front, front-bo, bff and bfb-`***, create an `.env` **file according to `env-template` file content**. Each directory contains an `env-template` file to follow.
+- In these directories: **`v6y-libs/core-logic, front, front-bo, bff and bfb-*`**, create an `.env` **file according to `env-template` file content**. Each directory contains an `env-template` file to follow.
 
 - For GitLab and GitHub tokens, refer to the respective documentation:
   - [GitLab Personal Access Tokens](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html)
