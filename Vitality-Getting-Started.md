@@ -109,6 +109,8 @@ This installs dependencies for all monorepo modules.
   - [GitLab Personal Access Tokens](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html)
   - [GitHub Personal Access Tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 
+- Then init database by starting the commande `pnpm run init-db` from the root folder.
+
 ---
 
 ### Running the Application
