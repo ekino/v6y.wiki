@@ -103,19 +103,7 @@ CREATE ROLE "john_dupon" LOGIN PASSWORD 'awesome_password';
 This installs dependencies for all monorepo modules.
 
 **4. Configure Environment Variables:**
-- In the different backend directories (bff and bfb-*), create a `.env` file with the following content:
-    ```env
-    PSQL_DB_HOST=127.0.0.1
-    PSQL_DB_NAME=postgres
-    PSQL_DB_USER=your_name
-    PSQL_DB_PASSWORD=your_password
-    PSQL_DB_PORT=5432
-
-    JWT_SECRET=secret_token
-
-    GITLAB_PRIVATE_TOKEN=gitlab_ekino_readonly_token
-    GITHUB_PRIVATE_TOKEN=your_github_readonly_token
-    ```
+- In the different directories (front, front-bo, bff and bfb-*), create a `.env` **file according to `env-template` file content**. Each directory contant an `env-template` file.
 
 - For GitLab and GitHub tokens, refer to the respective documentation:
   - [GitLab Personal Access Tokens](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html)
