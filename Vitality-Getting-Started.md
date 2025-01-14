@@ -28,7 +28,6 @@ This document provides a comprehensive guide to setting up, installing, and work
 - [NX](https://nx.dev/)
 - [PostgreSQL (PSQL)](https://www.postgresql.org/)
 - [pgAdmin 4](https://www.pgadmin.org/)
-- [PM2](https://pm2.keymetrics.io/)
 - [Nodemon](https://www.npmjs.com/package/nodemon)
 - [Express.js](https://expressjs.com/)
 - [GraphQL](https://graphql.org/) (via [Apollo](https://www.apollographql.com/))
