@@ -1,5 +1,3 @@
-# Vitality Project Wiki Guide
-
 This page provides a comprehensive guide to setting up, installing, and working on the **Vitality** project. Vitality is a centralized telemetry system designed to integrate multiple tools, enabling better debugging, performance tracking, and user experience improvements. Follow the instructions below to get started.
 
 ---
