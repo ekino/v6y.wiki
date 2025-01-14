@@ -110,7 +110,7 @@ This installs dependencies for all monorepo modules.
 
 #### 4. Configure Environment Variables
 
-- In these directories: `v6y-libs/core-logic`, `front`, `front-bo`, `bff`, and `bfb-*`, create an `.env` **file** according to the `env-template` file content.
+- In these directories: `v6y`, `v6y-libs/core-logic`, `front`, `front-bo`, `bff`, and `bfb-*`, create an `.env` **file** according to the `env-template` file content.
 - Refer to [GitLab Personal Access Tokens](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) and [GitHub Personal Access Tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) for generating tokens.
 
 - Initialize the database by running the following command from the root folder:
