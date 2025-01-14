@@ -6,7 +6,6 @@ This document provides a comprehensive guide to setting up, installing, and work
 
 ### Frontend
 - [Node.js](https://nodejs.org/)
-- [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
 - [React](https://reactjs.org/)
 - [Ant Design (Antd)](https://ant.design/)
@@ -41,7 +40,8 @@ This document provides a comprehensive guide to setting up, installing, and work
 ### Prerequisites
 1. Install **PostgreSQL** for your [OS](https://postgresapp.com/downloads.html).
 2. Install **pgAdmin 4** for your [OS](https://www.pgadmin.org/download/).
-3. Install **Node.js** (minimum version **22.2.0**).
+3. Install **Node.js** using nvm (minimum version **22.11.0**).
+4. Install **pnpm** using `npm i -g pnpm` (minimum version **9.15.4**).
 
 ---
 
