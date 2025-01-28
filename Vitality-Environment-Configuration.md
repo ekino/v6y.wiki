@@ -9,6 +9,7 @@ Each service should have its local `.env` file to store sensitive environment va
 - `v6y/.env`
 - `v6y-apps/bff/.env`
 - `v6y-apps/front/.env`
+- `v6y-apps/front-bo/.env`
 
 Ensure you update these files with every new variable.
 
@@ -21,6 +22,7 @@ Every directory must have an `env-template` file to document required environmen
 - `v6y/env-template`
 - `v6y-apps/bff/env-template`
 - `v6y-apps/front/env-template`
+- `v6y-apps/front-bo/env-template`
 
 The template should include placeholder values and descriptions of each variable.
 
