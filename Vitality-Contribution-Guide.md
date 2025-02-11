@@ -27,7 +27,7 @@
     [FEATURE]: concise description of the added feature
     [EVOL]: concise description of the enhancement made
     [FIX]: concise description of the bug fix
-    [REFACTORING]: concise description of the refactor performed
+    [REFACTOR]: concise description of the refactor performed
     ```
 
     **Each commit must have a concise and informative message explaining the change made. Avoid vague messages like "Fix" or "Update."**
@@ -40,7 +40,7 @@
     - One commit for features
     - One commit for code review changes
     - One commit for lint fixes
-    - One commit for refactoring
+    - One commit for refactor
 
     **Organize commits in a logical order. For example, start with features, followed by bug fixes, and then improvements.**
 
@@ -56,7 +56,7 @@
     [FIX]: fix data rendering issues
     [FIX]: correct typos in documentation
     [FIX]: resolve linting errors
-    [REFACTORING]: optimize data fetching for performance metrics
+    [REFACTOR]: optimize data fetching for performance metrics
     ```
 
     **A well-structured git history in a Pull Request is essential for facilitating code review.**
@@ -71,7 +71,7 @@
     [FEATURE]: for a new feature
     [EVOL]: for an enhancement
     [FIX]: for a bug fix
-    [REFACTORING]: for a refactor
+    [REFACTOR]: for a refactor
     ```
 
     **Include essential keywords for easy searching.**
@@ -88,7 +88,7 @@
     [FIX]: fix data rendering issues
     [FIX]: correct typos in documentation
     [FIX]: resolve linting errors
-    [REFACTORING]: optimize data fetching for performance metrics
+    [REFACTOR]: optimize data fetching for performance metrics
 
     Pull Request:
     Title: [FEATURE]: add performance metrics dashboard
