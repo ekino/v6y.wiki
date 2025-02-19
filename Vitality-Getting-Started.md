@@ -184,7 +184,7 @@ For example, to start **`bfb-static-auditor`**, you should start the following c
    pnpm start:dev
    ```
 
-**Each time you change the child (**`bfb-static-auditor`**) you should restart the parent (**`bfb-main-analyzer`**) to pass through the logical analysis flow. **You can also use postman or bruno to play requests according to their types and required inputs**.
+**🔴 Note:** Each time you change the child (**`bfb-static-auditor`**) you should restart the parent (**`bfb-main-analyzer`**) to pass through the logical analysis flow. **You can also use postman or bruno to play requests according to their types and required inputs**.
 
 ---
 
