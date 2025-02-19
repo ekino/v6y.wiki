@@ -140,9 +140,12 @@ To start these components:
    pnpm start:dev
    ```
 
+**🔵 GraphQL Playground:**
+Access the playground at `http://localhost:4001/v6y/graphql` for testing queries and mutations.
+
 #### Frontend Back Office (BO) Only
 
-The **Frontend Back Office (BO)** is designed for administrative tasks, providing tools for managing application configurations, user accounts, and other backend settings. Like the main frontend, it communicates with the **Backend for Frontend (BFF)** for optimized data handling.
+The **Frontend Back Office (BO)** is designed for administrative tasks, providing tools for managing application configurations, user accounts, and other backend settings. Like the frontend, it communicates with the **Backend for Frontend (BFF)** for optimized data handling.
 
 To start these components:
 
@@ -158,15 +161,20 @@ To start these components:
    pnpm start:dev
    ```
 
+**🔵 GraphQL Playground:**
+Access the playground at `http://localhost:4001/v6y/graphql` for testing queries and mutations.
+
 #### Backend Only
 
-The **Backend** consists of various services that perform core application logic, including data processing, analysis, and storage. These services communicate with the **Backend for Frontend (BFF)** to deliver the required data to both frontend and back-office applications.
+The **Backend** consists of various services that perform core application logic, including data processing, analysis, and storage.
 
-Start the following components:
+The **`bfb-main-analyzer`** is the brain, the central part and the **single-source-of-truth**. For each application, **`bfb-main-analyzer`** will **call** the required BFB auditors. Therefore, the required BFB auditors **should be started before the main analyzer**.
+
+For example, to start **`bfb-static-auditor`**, you should start the following components and **in this order**:
 
 1. **Static Code Auditor**:
    ```bash
-   cd v6y-apps/bfb-static-code-auditor
+   cd v6y-apps/bfb-static-auditor
    pnpm start:dev
    ```
 
@@ -176,14 +184,7 @@ Start the following components:
    pnpm start:dev
    ```
 
-3. **Backend for Frontend (BFF)**:
-   ```bash
-   cd v6y-apps/bff
-   pnpm start:dev
-   ```
-
-**🔵 GraphQL Playground:**
-Access the playground at `http://localhost:4001/v6y/graphql` for testing queries and mutations.
+**Each time you change the child (**`bfb-static-auditor`**) you should restart the parent (**`bfb-main-analyzer`**) to pass through the logical analysis flow. **You can also use postman or bruno to play requests according to their types and required inputs**.
 
 ---
 
@@ -197,7 +198,7 @@ The initial database data is critical for the application to function correctly 
 
 #### Steps to Load Initial Data:
 
-1. Import the [tar file](https://github.com/ekino/v6y/blob/main/database/v6y_database) into your PostgreSQL database.
+1. Import the [tar file](https://github.com/ekino/v6y/blob/main/v6y-database/v6y_database) into your PostgreSQL database.
 
 2. To use the Front, Front-BO, or query the BFF, create a **superadmin account** in the database. Use the following SQL command to insert the account:
 
