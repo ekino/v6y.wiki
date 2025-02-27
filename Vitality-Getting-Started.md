@@ -261,7 +261,7 @@ The **BFB Main Analyzer** retrieves the list of configured applications from the
     
     -   Each analyzer should run inside a **worker process** to prevent blocking the main thread:
         
-        ```
+        ```js
         await forkWorker('./src/workers/LighthouseAnalysisWorker.ts', workerConfig);
         await forkWorker('./src/workers/CodeQualityAnalysisWorker.ts', workerConfig);
         await forkWorker('./src/workers/DependenciesAnalysisWorker.ts', workerConfig);
