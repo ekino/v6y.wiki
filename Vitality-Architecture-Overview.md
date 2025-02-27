@@ -1,5 +1,3 @@
-# Vitality Architecture Overview
-
 **Vitality** is a modular system designed for **scalability, maintainability, and seamless code auditing**. It ensures a **single source of truth** for all code quality, performance, and security assessments.
 
 ## 🧠 Architecture Diagram
