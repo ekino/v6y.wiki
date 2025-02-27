@@ -2,9 +2,9 @@ This page provides a comprehensive guide to setting up, installing, and working 
 
 ---
 
-## Main Technologies Used
+## 🔧 Main Technologies Used
 
-### Frontend
+### 🖥️ Frontend
 - [Node.js](https://nodejs.org/)
 - [NX](https://nx.dev/)
 - [React](https://reactjs.org/)
@@ -12,7 +12,7 @@ This page provides a comprehensive guide to setting up, installing, and working 
 - [Next.js](https://nextjs.org/)
 - [TanStack Query](https://tanstack.com/query/latest)
 
-### Frontend Back Office (BO)
+### 🏢 Frontend Back Office (BO)
 - [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
@@ -22,7 +22,7 @@ This page provides a comprehensive guide to setting up, installing, and working 
 - [Next.js](https://nextjs.org/)
 - [TanStack Query](https://tanstack.com/query/latest)
 
-### Backend
+### ⚙ Backend
 - [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [NX](https://nx.dev/)
@@ -34,7 +34,7 @@ This page provides a comprehensive guide to setting up, installing, and working 
 
 ---
 
-## Installation Guide
+## 📥 Installation Guide
 
 ### Prerequisites
 
@@ -49,7 +49,7 @@ This page provides a comprehensive guide to setting up, installing, and working 
 
 ---
 
-### Database Configuration
+### 🗄️ Database Configuration
 
 #### 1. Create a Role in PostgreSQL
 
@@ -76,17 +76,21 @@ This page provides a comprehensive guide to setting up, installing, and working 
   - **Name:** `v6y_database`
   - **Hostname:** `localhost`
 
-**🔴 Common Error:**
-- **`-bash: psql: command not found`**
-- Add PostgreSQL to your system's PATH:
+#### ⚠ Common Errors
 
-  ```bash
-  export PATH=/path/to/PostgreSQL/bin:$PATH
-  ```
+```
+bash: psql: command not found
+```
+
+Fix by adding PostgreSQL to your system's PATH:
+
+```
+export PATH=/path/to/PostgreSQL/bin:$PATH
+```
 
 ---
 
-### Project Installation
+### 🚀 Project Installation
 
 #### 1. Clone the Repository
 
@@ -120,9 +124,9 @@ This installs dependencies for all monorepo modules.
 
 ---
 
-### Running the Application
+### 📡 Running the Application
 
-#### Frontend Only
+#### 🖥️ Frontend Only
 
 The **Frontend** is responsible for displaying the user interface of the application, while the **Backend for Frontend (BFF)** acts as an intermediary layer between the frontend and backend systems. It handles data aggregation and communication with the backend services, ensuring that the frontend receives the required data in an optimized format.
 
@@ -143,7 +147,7 @@ To start these components:
 **🔵 GraphQL Playground:**
 Access the playground at `http://localhost:4001/v6y/graphql` for testing queries and mutations.
 
-#### Frontend Back Office (BO) Only
+#### 🏢 Frontend Back Office (BO) Only
 
 The **Frontend Back Office (BO)** is designed for administrative tasks, providing tools for managing application configurations, user accounts, and other backend settings. Like the frontend, it communicates with the **Backend for Frontend (BFF)** for optimized data handling.
 
@@ -164,31 +168,107 @@ To start these components:
 **🔵 GraphQL Playground:**
 Access the playground at `http://localhost:4001/v6y/graphql` for testing queries and mutations.
 
-#### Backend Only
+#### ⚙ Backend Only
 
-The **Backend** consists of various services that perform core application logic, including data processing, analysis, and storage.
+The **BFB Main Analyzer** retrieves the list of configured applications from the **database**. Each application contains a **Git repository URL (GitHub/GitLab)** and a **production URL**.
 
-The **`bfb-main-analyzer`** is the brain, the central part and the **single-source-of-truth**. For each application, **`bfb-main-analyzer`** will **call** the required BFB auditors. Therefore, the required BFB auditors **should be started before the main analyzer**.
+1.  **Main Analyzer Workflow:**
+    
+    -   The **main analyzer** checks out the repository as a ZIP file.
+        
+    -   The ZIP file is extracted to:
+        
+        ```
+        v6y-apps/code-analysis-workspace
+        ```
+        
+    -   Once the **source code is checked out**, further analysis does not require the main analyzer.
+        
+    -   Alternatively, contributors can manually download and extract the ZIP file into `code-analysis-workspace` and directly start the **static analyzer**.
+        
+2.  **Starting Static Analysis:**
+    
+    -   The **main analyzer** triggers the **static analyzer** (if required by the application type).
+        
+    -   If a new analyzer needs to be attached, modify `ApplicationManager.buildApplicationFrontendByBranch`:
+        
+        ```js
+        try {
+            await fetch(staticAuditorApiPath as string, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ applicationId, workspaceFolder }),
+            });
+        } catch (error) {
+            AppLogger.info(
+                `[ApplicationManager - buildApplicationFrontendByBranch - staticAuditor] error:  ${error}`
+            );
+        }
 
-For example, to start **`bfb-static-auditor`**, you should start the following components and **in this order**:
+        try {
+            await fetch(yourNewStaticAuditorUrl as string, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ applicationId, workspaceFolder }),
+            });
+        } catch (error) {
+            AppLogger.info(
+                `[ApplicationManager - buildApplicationFrontendByBranch - staticAuditor] error:  ${error}`
+            );
+        }
+        ```
+        
+    -   Each analyzer **must have its own try-catch** to avoid failures from blocking others.
+        
+3.  **Dynamic Analysis Requires the Main Analyzer:**
+    
+    -   Dynamic analyzers run on **production URLs** and require real-time data.
+        
+    -   To attach a new dynamic analyzer, update `buildDynamicReports`:
+        
+        ```js
+        const buildDynamicReports = async ({ application }: BuildApplicationParams) => {
+            AppLogger.info('[ApplicationManager - buildDynamicReports] application: ', application?._id);
+        
+            if (!application) {
+                return false;
+            }
+        
+            try {
+                await fetch(dynamicAuditorApiPath as string, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ applicationId: application?._id, workspaceFolder: null }),
+                });
+            } catch (error) {
+                AppLogger.info(
+                    `[ApplicationManager - buildDynamicReports - dynamicAuditor] error:  ${error}`
+                );
+            }
+        };
+        ```
 
-1. **Static Code Auditor**:
-   ```bash
-   cd v6y-apps/bfb-static-auditor
-   pnpm start:dev
-   ```
+    -   Each analyzer **must have its own try-catch** to avoid failures from blocking others.
+            
+4.  **Automated Keyword and Evolution Management:**
+    
+    -   The system automatically updates [keywords](https://github.com/ekino/v6y/blob/main/v6y-apps/bfb-main-analyzer/src/managers/KeywordManager.ts#L15) and [evolutions](https://github.com/ekino/v6y/blob/main/v6y-apps/bfb-main-analyzer/src/managers/EvolutionManager.ts#L52) based on audit results.
+        
+    -   No manual changes are required to insert keywords or track evolutions.
 
-2. **Main Analyzer**:
-   ```bash
-   cd v6y-apps/bfb-main-analyzer
-   pnpm start:dev
-   ```
-
-**🔴 Note:** Each time you change the child (**`bfb-static-auditor`**) you should restart the parent (**`bfb-main-analyzer`**) to pass through the logical analysis flow. **You can also use postman or bruno to play requests according to their types and required inputs**.
-
+        
+5.  **Ensuring Each Analyzer Runs in Isolation:**
+    
+    -   Each analyzer should run inside a **worker process** to prevent blocking the main thread:
+        
+        ```
+        await forkWorker('./src/workers/LighthouseAnalysisWorker.ts', workerConfig);
+        await forkWorker('./src/workers/CodeQualityAnalysisWorker.ts', workerConfig);
+        await forkWorker('./src/workers/DependenciesAnalysisWorker.ts', workerConfig);
+        ```       
 ---
 
-### Initial Database Data
+## 🗄 **Initial Database Data**
 
 The initial database data is critical for the application to function correctly as it provides the foundational data structures and default configurations required for core features. For example, it may include:
 
@@ -219,33 +299,20 @@ The initial database data is critical for the application to function correctly 
 
 ---
 
-## Contribution Guide
+## 👥 **Contribution Guide**
 
-### Typical Contributions
-
-Contributing to this project can involve a variety of tasks, including:
-
-1. **Bug Fixes**: Identifying and resolving issues in the codebase.
-2. **Feature Development**: Implementing new features or improving existing functionality.
-3. **Documentation**: Enhancing project documentation to improve clarity and usability.
-4. **Code Reviews**: Reviewing pull requests to ensure code quality and adherence to guidelines.
-5. **Testing**: Writing unit tests, integration tests, or performance tests to ensure application stability.
-6. **UI/UX Improvements**: Refining the frontend design and improving user experience.
-
-### Getting Started
-
-1. Familiarize yourself with the project's structure and workflows.
-2. Check the [GitHub Issues](https://github.com/ekino/v6y/issues) for tasks labeled as `good first issue` or `help wanted`.
-3. Follow the [Contribution Guide](https://github.com/ekino/v6y/wiki/Contribution-Guide) for detailed instructions on submitting your contributions.
+1.  Check [GitHub Issues](https://github.com/ekino/v6y/issues) for `good first issue` or `help wanted` tags.
+    
+2.  Follow the [Contribution Guide](https://github.com/ekino/v6y/wiki/Contribution-Guide).
 
 ---
 
-## License
+## 📜 **License**
 
 This project is licensed under the MIT License. See the [LICENSE](https://github.com/ekino/v6y/blob/main/LICENSE) file for details.
 
 ---
 
-## Contact
+## 📩 **Contact**
 
 For further assistance, contact our support team or open an issue on GitHub.
