@@ -1,151 +1,176 @@
-Vitality leverages a modular architecture, where each component works in harmony to deliver efficient and comprehensive code analysis. The system is designed to ensure scalability, maintainability, and seamless integration with repositories.
+# Vitality Architecture Overview
 
-```plaintext
-┌──────────────────┐       ┌───────────────────────┐
-│                  │       │                       │
-│  BFB Main        │       │  BFB *Auditors        │
-│  Analyzer        │──────▶│                       │
-│                  │       │                       │
-└──────────────────┘       └───────────────────────┘
-       │                          │
-       │                          │
-       ▼                          ▼
-┌────────────────────────────────────────┐
-│                                        │
-│              Persistence               │
-│                                        │
-└────────────────────────────────────────┘
-       ▲                          ▲
-       │                          │
-       │                          │
-┌──────┴──────────────────────────┴──────┐
-│                                        │
-│             BFF (R/W)                  │
-│             (GraphQL, Node.js)         │
-│                                        │
-└────────────────────────────────────────┘
-         ▲                  ▲
-         │                  │
-         │                  │
-         ▼                  ▼
-    ┌───────────────────┐  ┌──────────────────────────┐
-    │                   │  │                          │
-    │ Frontend (IHM)    │  │ Frontend (BO)            │
-    │ (React, GraphQL)  │  │ (React, GraphQL, Refine) │
-    │                   │  │                          │
-    └───────────────────┘  └──────────────────────────┘
+**Vitality** is a modular system designed for **scalability, maintainability, and seamless code auditing**. It ensures a **single source of truth** for all code quality, performance, and security assessments.
+
+## 🧠 Architecture Diagram
+
+![Architecture Diagram](https://github.com/user-attachments/assets/d6376ca3-e4e2-457e-a545-fb32dc42a1b7)
+
+## 📂 Directory Structure
+
+```
+v6y-apps
+├── front                # Main user interface (IHM)
+├── front-bo             # Back-office interface (BO)
+├── bff                  # Backend for Frontend (GraphQL, Node.js)
+├── bfb-main-analyzer    # Central code analysis orchestrator
+├── bfb-static-auditor   # Static code analysis module
+├── bfb-devops-auditor   # DevOps metrics analyzer
+├── bfb-url-dynamic-auditor # URL-based dynamic analysis (e.g., Lighthouse)
+
+v6y-libs
+├── core-logic           # Reusable backend logic
+└── ui-kit               # Common UI components and hooks
+
+ui-guide                 # Storybook documentation for ui-kit
+
+persistence              # Database layer (PostgreSQL)
 ```
 
-## Component Descriptions
+## 🧮 Component Descriptions
 
-- **Frontend (IHM):** The main user interface where you interact with Vitality, view reports, and manage your projects.
-  - Built with React, Next.js, and GraphQL.
-- **Frontend (BO):** A back-office interface for managing static data and application settings.
-  - Built with React, Next.js, Refine, and GraphQL.
-- **BFF (GraphQL, Node.js):** The Backend for Frontend acts as an intermediary between the frontends and the backend (BFB), optimizing data access and communication using GraphQL.
-- **Persistence (PSQL):** The database used to store audit results and application data.
-- **BFB Main Analyzer:** The central component that orchestrates the auditing process. **It triggers the BFB *Auditors based on code changes and configuration**.
-- **BFB Auditors:** These modules focus on analyzing code (statically and dynamically) using a variety of tools:
-  - **ESLint:** Checks for code style and quality issues.
-  - **SonarQube:** Performs static code analysis to identify potential bugs and vulnerabilities.
-  - **Lighthouse:** Audits website performance, accessibility, best practices, and SEO.
-  - **Other Tools:** May include additional tools for security analysis, code duplication checks, and more.
+### **📌 Frontend (IHM)**
 
-## Existing Auditors
+-   **Purpose:** User-facing interface for audit visualization, project tracking, and reporting.
+-   **Technologies:** React, Next.js, GraphQL
+-   **Guidelines:**
+    -   Use **only** components from **ui-kit**.
+    -   **No direct usage of UI libraries**—contribute missing components to **ui-kit**.
+    -   All new components **must include tests and Storybook documentation (ui-guide)**.
 
-Available BFB Auditors:
+### **📌 Frontend (BO)**
 
-1. **v6y-bfb-static-code-auditor:** Focuses on:
-   - Code complexity
-   - Coupling and modularity
-   - Duplication detection
-   - Security vulnerabilities
-   - Dependency analysis
-   - Bundle analysis
-2. **v6y-bfb-devops-auditor:** Evaluates:
-   - DevOps metrics, including DORA metrics
-3. **v6y-bfb-url-dynamic-auditor:** Conducts analyses based on URL inputs, such as:
-   - Lighthouse performance and accessibility audits
+-   **Purpose:** Admin and configuration interface for managing applications and audit settings.
+-   **Technologies:** React, Next.js, Refine, GraphQL
+-   **UI Framework:** **Ant Design** (through **ui-kit**).
 
-## Interaction with Repositories
+### **📌 Backend for Frontend (BFF)**
 
-Vitality integrates seamlessly with Git-based repositories like GitHub and GitLab to monitor code changes, trigger analyses, and provide actionable feedback.
+-   **Role:** Orchestrates frontend-backend communication via GraphQL.
+-   **Technologies:** Node.js, GraphQL
+-   **Responsibilities:**
+    -   Data aggregation and transformation.
+    -   Authentication and authorization.
+    -   Rate limiting and caching.
 
-```plaintext
-┌──────────────────┐       ┌──────────────────────────┐
-│                  │       │                          │
-│  GitHub          │       │  GitLab                  │
-│  Repository      │       │  Repository              │
-│                  │       │                          │
-└──────────────────┘       └──────────────────────────┘
-       ▲                          ▲
-       │                          │
-       │                          │
-       └──────────────┬───────────┘
-                      │
-                      ▼
-          ┌───────────────────────────┐
-          │                           │
-          │  BFB Main Analyzer        │
-          │  (Triggers BFB            │
-          │  auditors after interacting│
-          │  with repositories)       │
-          │                           │
-          └───────────────────────────┘
-                      │
-                      ▼
-          ┌───────────────────────────┐
-          │                           │
-          │  Launches BFB             │
-          │  auditors for further     │
-          │  analysis                 │
-          │                           │
-          └───────────────────────────┘
+### **📌 BFB Main Analyzer**
+
+-   **Role:** **Single source of truth**—orchestrates auditing processes.
+-   **Functionality:**
+    -   Fetches applications configured in **BO**.
+    -   Manages scheduled execution (every **midnight**).
+    -   Determines which **BFB Auditors** to trigger.
+
+### **📌 BFB Auditors**
+
+-   **Purpose:** Specialized analysis modules using various tools.
+-   **Existing Auditors:**
+    -   **bfb-static-code-auditor:**
+        -   Code complexity, duplication, modularity.
+        -   Security vulnerabilities, dependency analysis.
+    -   **bfb-devops-auditor:**
+        -   DevOps **DORA metrics**, CI/CD health.
+    -   **bfb-url-dynamic-auditor:**
+        -   **Lighthouse audits** (Performance, SEO, Accessibility).
+
+### **📌 Persistence Layer**
+
+-   **Database:** PostgreSQL
+-   **Responsibilities:**
+    -   Stores **audit results and historical data**.
+    -   Ensures **data consistency and integrity**.
+
+## 🚦 Auditing Workflow
+
+```
+Scheduled Scan (Triggered at Midnight)
+│
+└──▶ BFB Main Analyzer (Scheduler)
+    │
+    ├── Fetches Applications List (from BO Configuration)
+    │   ├── Each application is linked to:
+    │   │   ├── Git Repository (GitHub/GitLab)
+    │   │   └── Production URL
+    │
+    ├── Ensures Single Source of Truth:
+    │   ├── Avoids multiple redundant checks on the same source code
+    │   ├── Centralized orchestration of auditing tasks
+    │
+    ├── Triggers BFB Auditors (Child Analyzers)
+    │   ├── Verifies if each child auditor is available before execution
+    │   ├── Dispatches application analysis tasks
+    │
+    ├── Child Auditors Execution
+    │   ├── Static Code Analysis:
+    │   │   ├── Linting & Style Checks
+    │   │   ├── Code Quality & Security
+    │   │   ├── Dependencies Vulnerability Analysis
+    │   │
+    │   ├── Dynamic Analysis:
+    │   │   ├── Lighthouse → Performance, SEO, Accessibility
+    │   │   ├── API Security Audit → OWASP Compliance
+    │   │
+    │   ├── DevOps Metrics:
+    │   │   ├── DORA Metrics → Deployment Frequency, Lead Time, etc.
+    │   │   ├── CI/CD Pipeline Health Monitoring
+    │
+    ├── Reporting & Data Persistence
+    │   ├── Aggregates results from all auditors
+    │   ├── Generates structured reports
+    │   ├── Stores analysis data in PostgreSQL (Historical Tracking)
+    │
+    └──▶ Frontend Display (IHM & BO)
+        │
+        ├── IHM (Developer Insights)
+        │   ├── Displays audit results per application
+        │   ├── Provides interactive filtering & search
+        │   ├── Allows issue tracking & resolution workflows
+        │
+        ├── BO (Admin & Configuration)
+        │   ├── Manages applications & linked repositories
+        │   ├── Configures audit rules & thresholds
+        │   ├── Monitors scheduled execution & overall system health
+        │
+        └──▶ Users can view reports, export data, and track historical trends 
 ```
 
-## Auditing Workflow
+## 🎨 Theming Guidelines
 
-The auditing workflow begins with the BFB Main Analyzer, which delegates specific tasks to the BFB Auditors. These auditors run various tools to evaluate code quality, performance, and compliance.
+### **Adding a New Theme**
+- Modify **[ThemeLoader.ts](https://github.com/ekino/v6y/blob/main/v6y-libs/ui-kit/src/theme/commons/ThemeLoader.ts)**.
+- Add the necessary **[variants](https://github.com/ekino/v6y/tree/main/v6y-libs/ui-kit/src/theme/variants)** (e.g., admin, app).
+- All theme-specific changes should reside within **ui-kit** and **ui-guide**.
 
-The **`bfb-main-analyzer`** is the brain, the central part and the **single-source-of-truth**. For each application, **`bfb-main-analyzer`** will **call** the required BFB auditors with the required information (for example application source code path once checked out or url). Therefore, the required BFB auditors **should be started before the main analyzer**.
+## 📈 Reporting and Persistence
 
-```plaintext
-┌────────────────────────────┐
-│                            │
-│   BFB *Auditors            │
-│   (Launched by Main        │
-│   Analyzer)                │
-│                            │
-└───────────────┬────────────┘
-                │
-    ┌───────────┴─────────────┐
-    ▼                         ▼
-┌──────────────────┐    ┌────────────────────┐
-│                  │    │                    │
-│  ESLint          │    │  SonarQube         │
-│  (Linting)       │    │  (Code Quality)    │
-│                  │    │                    │
-└──────────────────┘    └────────────────────┘
-         │                         │
-         ▼                         ▼
-    ┌─────────────────────┐    ┌──────────────────┐
-    │                     │    │                  │
-    │  Lighthouse         │    │ Other Tools      │
-    │  (Performance Audit)│    │ (Security, etc.) │
-    │                     │    │                  │
-    └─────────────────────┘    └──────────────────┘
-                │
-                ▼
-        ┌─────────────────────────┐
-        │                         │
-        │  Generates Reports for  │
-        │  Developers/Administrators │
-        │                         │
-        └─────────────────────────┘
-```
+- **Reports Generation:** Summarizes findings, highlights critical issues, and suggests improvements.
+- **Frontend Integration:**
+  - **IHM** displays user-facing insights.
+  - **BO** provides admin-level management and configuration tools.
 
-## Reporting and Persistence
+## 🔍 Interaction with Repositories
 
-- **Reports Generation:** After completing the audits, the BFB Auditors generate detailed reports that summarize findings, highlight critical issues, and suggest improvements.
-- **Persistence:** Reports are stored in the database for easy access and retrieval.
-- **Frontend Display:** Developers and administrators can view these reports through the frontend interfaces.
+- **Git Integration:** Supports both GitHub and GitLab repositories.
+- **Process:**
+  1. Monitors code changes.
+  2. Automatically triggers analyses.
+  3. Provides actionable feedback directly within the repository interface.
+
+## ✅ Best Practices
+
+### **Avoid Duplication**
+- Shared logic goes to **core-logic (backend)** or **ui-kit (frontend)**.
+
+### **Component Development**
+- All UI components should be documented in **ui-guide** using **Storybook**.
+- Contributions should follow the **design system principles** established in **ui-kit**.
+
+### **Testing**
+- Each module requires **unit and integration tests**.
+- Use **Storybook** for **visual testing** of UI components.
+
+---
+
+Vitality is designed to provide scalable, efficient, and automated code auditing. By ensuring a clean, modular architecture, we maintain audit integrity, structured reporting, and developer-friendly visualization.
+
+This system guarantees that code quality, security, and performance insights are accessible, actionable, and reliable. 🎯
