@@ -224,7 +224,7 @@ The **BFB Main Analyzer** retrieves the list of configured applications from the
     
     -   Dynamic analyzers run on **production URLs** and require real-time data.
         
-    -   To attach a new dynamic analyzer, update `buildDynamicReports`:
+    -   To attach a new dynamic analyzer, update `ApplicationManager.buildDynamicReports`:
         
         ```js
         const buildDynamicReports = async ({ application }: BuildApplicationParams) => {
