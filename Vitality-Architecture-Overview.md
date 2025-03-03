@@ -34,7 +34,7 @@ persistence              # Database layer (PostgreSQL)
 -   **Guidelines:**
     -   Use **only** components from **ui-kit**.
     -   **No direct usage of UI libraries**—contribute missing components to **ui-kit**.
-    -   **No direct usage of css, inline style or any type of style**.
+    -   **No direct usage of css, inline style or any other type of style**.
     -   All new components **must include tests and Storybook documentation (ui-guide)**.
 
 ### **📌 Frontend (BO)**
@@ -44,7 +44,7 @@ persistence              # Database layer (PostgreSQL)
 -   **Guidelines:**
     -   Use **only** components from **ui-kit**.
     -   **No direct usage of UI libraries**—contribute missing components to **ui-kit**.
-    -   **No direct usage of css, inline style or any type of style**.
+    -   **No direct usage of css, inline style or any other type of style**.
     -   All new components **must include tests and Storybook documentation (ui-guide)**.
 
 ### **📌 Backend for Frontend (BFF)**
