@@ -266,6 +266,39 @@ The **BFB Main Analyzer** retrieves the list of configured applications from the
         await forkWorker('./src/workers/CodeQualityAnalysisWorker.ts', workerConfig);
         await forkWorker('./src/workers/DependenciesAnalysisWorker.ts', workerConfig);
         ```       
+
+**🔵 It's also possible to start all tasks from the main [package.json](https://github.com/ekino/v6y/blob/main/package.json#L13)**:
+
+```json
+...
+  "scripts": {
+    "start:frontend": "nx run @v6y/front:start",
+    "start:frontend:bo": "nx run @v6y/front-bo:start",
+    "start:bff": "nx run @v6y/bff:start",
+    "start:bfb:main": "nx run @v6y/bfb-main-analyzer:start",
+    "start:bfb:static": "nx run @v6y/bfb-static-code-auditor:start",
+    "start:bfb:dynamic": "nx run @v6y/bfb-url-dynamic-auditor:start",
+    "start:bfb:devops": "nx run @v6y/bfb-devops-auditor:start",
+    "start:all": "nx run-many --target=start --all",
+    "stop:all": "nx run-many --target=stop --all",
+    "build:tsc": "nx run-many --target=build:tsc --all",
+    "build": "nx run-many --target=build --all",
+    "lint": "nx run-many --target=lint --all",
+    "lint:fix": "nx run-many --target=lint:fix --all --verbose",
+    "format": "nx run-many --target=format --all",
+    "verify:code:duplication": "jscpd --config .jscpd.json",
+    "ts-coverage": "typescript-coverage-report",
+    "test": "nx run-many --target=test --all",
+    "init-db": "nx run-many --target=init-db --all",
+    "nx:analyze:graph": "nx graph",
+    "nx:analyze:graph:affected": "nx graph --affected",
+    "nx:clear:cache": "nx reset",
+    "prepare": "husky"
+  },
+...
+
+```
+
 ---
 
 ## 🗄 **Initial Database Data**
