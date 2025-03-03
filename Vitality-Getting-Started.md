@@ -267,7 +267,7 @@ The **BFB Main Analyzer** retrieves the list of configured applications from the
         await forkWorker('./src/workers/DependenciesAnalysisWorker.ts', workerConfig);
         ```       
 
-**🔵 It's also possible to start all tasks from the main [package.json](https://github.com/ekino/v6y/blob/main/package.json#L13)**:
+**🔵 It's also possible to start any `task / script` from the main [package.json](https://github.com/ekino/v6y/blob/main/package.json#L13)**:
 
 ```json
 ...
