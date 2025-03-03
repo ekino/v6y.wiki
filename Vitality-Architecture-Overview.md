@@ -132,28 +132,6 @@ Scheduled Scan (Triggered at Midnight)
         └──▶ Users can view reports, export data, and track historical trends 
 ```
 
-## 🎨 Theming Guidelines
-
-### **Adding a New Theme**
-- Modify **[ThemeLoader.ts](https://github.com/ekino/v6y/blob/main/v6y-libs/ui-kit/src/theme/commons/ThemeLoader.ts)**.
-- Add the necessary **[variants](https://github.com/ekino/v6y/tree/main/v6y-libs/ui-kit/src/theme/variants)** (e.g., admin, app).
-- All theme-specific changes should reside within **ui-kit** and **ui-guide**.
-
-## 📈 Reporting and Persistence
-
-- **Reports Generation:** Summarizes findings, highlights critical issues, and suggests improvements.
-- **Frontend Integration:**
-  - **IHM** displays user-facing insights.
-  - **BO** provides admin-level management and configuration tools.
-
-## 🔍 Interaction with Repositories
-
-- **Git Integration:** Supports both GitHub and GitLab repositories.
-- **Process:**
-  1. Monitors code changes.
-  2. Automatically triggers analyses.
-  3. Provides actionable feedback directly within the repository interface.
-
 ## ✅ Best Practices
 
 ### **Avoid Duplication**
