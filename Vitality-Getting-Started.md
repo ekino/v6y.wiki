@@ -295,7 +295,7 @@ The initial database data is critical for the application to function correctly 
    );
    ```
 
-3. Include a Bearer token in the `Authorization` header for every query sent to the BFF. Obtain this token using the login query.
+3. Login using the credential `superadmin@example.com` and `superadmin` in the front or front-bo. This will generate a **token** that will be included for every query sent to the BFF. 
 
 ---
 
