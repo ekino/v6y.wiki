@@ -34,13 +34,18 @@ persistence              # Database layer (PostgreSQL)
 -   **Guidelines:**
     -   Use **only** components from **ui-kit**.
     -   **No direct usage of UI libraries**—contribute missing components to **ui-kit**.
+    -   **No direct usage of css, inline style or any type of style**.
     -   All new components **must include tests and Storybook documentation (ui-guide)**.
 
 ### **📌 Frontend (BO)**
 
 -   **Purpose:** Admin and configuration interface for managing applications and audit settings.
 -   **Technologies:** React, Next.js, Refine, GraphQL
--   **UI Framework:** **Ant Design** (through **ui-kit**).
+-   **Guidelines:**
+    -   Use **only** components from **ui-kit**.
+    -   **No direct usage of UI libraries**—contribute missing components to **ui-kit**.
+    -   **No direct usage of css, inline style or any type of style**.
+    -   All new components **must include tests and Storybook documentation (ui-guide)**.
 
 ### **📌 Backend for Frontend (BFF)**
 
