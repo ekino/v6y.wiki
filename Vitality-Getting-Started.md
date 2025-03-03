@@ -295,7 +295,13 @@ The initial database data is critical for the application to function correctly 
    );
    ```
 
-3. Login using the credential `superadmin@example.com` and `superadmin` in the front or front-bo. This will generate a **token** that will be included for every query sent to the BFF. 
+3. Once the superadmin account is created, log in using:
+- **Email**: superadmin@example.com
+- **Password**: superadmin
+
+**🔵 Note**: The login process will generate an authentication token, which must be included in every request sent to the **BFF**.
+
+4. To create **another user account**, log in to Front-BO and create additional user accounts with the appropriate roles and privileges.
 
 ---
 
