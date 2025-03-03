@@ -305,6 +305,135 @@ The initial database data is critical for the application to function correctly 
 
 ---
 
+## 🎨 Theming Guidelines (Adding a New Theme)
+
+- Modify **[ThemeLoader.ts](https://github.com/ekino/v6y/blob/main/v6y-libs/ui-kit/src/theme/commons/ThemeLoader.ts)**.
+
+```js
+export const ThemeTypes = {
+    ADMIN_DEFAULT: 'admin-default',
+    APP_DEFAULT: 'app-default',
+    // Add here your new theme value
+};
+
+export const ThemeModes = {
+    LIGHT: 'light',
+    DARK: 'dark',
+};
+
+/**
+ * Load theme based on the theme type
+ * @param theme
+ */
+export const loadTheme = ({ theme }: ThemeProps) => {
+    if (theme === ThemeTypes.ADMIN_DEFAULT) {
+        return AdminTheme;
+    }
+
+    if (theme == ThemeTypes.APP_DEFAULT) {
+        return AppTheme;
+    }
+
+
+    // add here your theme case
+
+    return {};
+};
+```
+
+- Add the necessary **[variants](https://github.com/ekino/v6y/tree/main/v6y-libs/ui-kit/src/theme/variants)** (e.g., admin, app).
+
+<img width="499" alt="image" src="https://github.com/user-attachments/assets/c810b5ec-a26a-4ce4-8b92-73b47ad64358" />
+
+- All theme-specific changes should reside within **ui-kit** and **ui-guide**.
+
+---
+
+## 🔍 Interaction with Repositories
+
+- Vitality seamlessly integrates with **GitHub** and **GitLab** repositories to **fetch repository details, file contents, deployments, and merge requests**.
+- This interaction is fully centralized in [`RepositoryApi.ts`](https://github.com/ekino/v6y/blob/main/v6y-libs/core-logic/src/apis/RepositoryApi.ts), ensuring consistent API calls across all Vitality applications.
+
+```js
+/**
+ * Builds the configuration for the Github API.
+ * @param organization
+ * @constructor
+ */
+const GithubConfig = (organization: string): GithubConfigType => ({
+    baseURL: 'https://api.github.com',
+    api: '',
+
+    urls: {
+        fileContentUrl: (repoName: string, fileName: string) =>
+            `https://api.github.com/repos/${organization}/${repoName}/contents/${fileName}`,
+        repositoryDetailsUrl: (repoName: string) =>
+            `https://api.github.com/repos/${organization}/${repoName}`,
+    },
+
+    headers: {
+        Authorization: `Bearer ${process.env.GITHUB_PRIVATE_TOKEN}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'User-Agent': 'V6Y',
+    },
+});
+
+/**
+ * Builds the configuration for the Gitlab API.
+ * @param organization
+ * @constructor
+ */
+const GitlabConfig = (organization: string | null): GitlabConfigType => {
+    const baseURL = organization ? `https://gitlab.${organization}.com` : 'https://gitlab.com';
+    return {
+        baseURL,
+        api: 'api/v4',
+
+        urls: {
+            repositoryDetailsUrl: (repoName: string) =>
+                `${baseURL}/api/v4/projects?search=${repoName}`,
+            fileContentUrl: (repoName: string, fileName: string) =>
+                `${baseURL}/api/v4/projects?search=${repoName}/${fileName}`,
+            repositoryDeploymentsUrl: (repoId: string) =>
+                `${baseURL}/api/v4/projects/${repoId}/deployments`,
+            repositoryMergeRequestsUrl: (repoId: string) =>
+                `${baseURL}/api/v4/projects/${repoId}/merge_requests`,
+        },
+
+        headers: {
+            'PRIVATE-TOKEN': process.env.GITLAB_PRIVATE_TOKEN || '',
+            'Content-Type': 'application/json',
+        },
+    };
+};
+
+/**
+ * Builds the query options for the API.
+ * @param organization
+ * @param type
+ */
+const buildQueryOptions = ({
+    organization,
+    type = 'gitlab',
+}: BuildQueryOptions): GithubConfigType | GitlabConfigType =>
+    type === 'gitlab' ? GitlabConfig(organization!) : GithubConfig(organization!);
+```
+
+- All needed requests to Git is centralized inside `RepositoryApi.ts` file.
+- If any incompatibility between Github or Gitlab is detected, it should be handled inside `RepositoryApi.ts`. All Vitality apps, should pass by this file to make a request to any Git repository.
+
+**⚠️ Handling GitHub and GitLab Incompatibilities: If any incompatibility between GitHub and GitLab APIs is detected, it should be handled exclusively within RepositoryApi.ts.**
+
+This ensures:
+- A consistent API interface for all Vitality applications.
+- Seamless Git provider switching without modifying application logic.
+- Centralized maintenance, reducing the risk of API inconsistencies.
+
+**All Vitality applications must use RepositoryApi.ts for making any request to a Git repository.**
+
+---
+
 ## 👥 **Contribution Guide**
 
 1.  Check [GitHub Issues](https://github.com/ekino/v6y/issues) for `good first issue` or `help wanted` tags.
