@@ -467,6 +467,69 @@ This ensures:
 
 ---
 
+## 🔍 Interaction with Monitoring Events  
+
+Vitality uses DataDog to collect monitoring events. However, you can easily integrate your own monitoring platform by following these steps:  
+
+1. Create a function named `fetch[your-monitoring-platform]Events()`, similar to the existing `fetchDataDogEvents()`, in [`MonitoringApi.ts`](https://github.com/ekino/v6y/blob/07f773377487a6cb4614361039339391d549be84/v6y-libs/core-logic/src/apis/MonitoringApi.ts).  
+2. Convert the fetched data into `MonitoringEvent` as defined in [`MonitoringType.ts`](https://github.com/ekino/v6y/blob/07f773377487a6cb4614361039339391d549be84/v6y-libs/core-logic/src/types/MonitoringType.ts). This conversion function should be placed in [`MonitoringUtils.ts`](https://github.com/ekino/v6y/blob/07f773377487a6cb4614361039339391d549be84/v6y-libs/core-logic/src/utils/MonitoringUtils.ts).  
+3. Call the fetch and conversion functions within `getMonitoringEvents()` in [`MonitoringApi.ts`](https://github.com/ekino/v6y/blob/07f773377487a6cb4614361039339391d549be84/v6y-libs/core-logic/src/apis/MonitoringApi.ts).  
+
+### 🛠 Example Implementation  
+
+As a result, your `getMonitoringEvents()` function should look like this:  
+
+```js
+const getMonitoringEvents = async ({ application, dateStartStr, dateEndStr }: GetEventsOptions) => {
+    try {
+        AppLogger.info(
+            `[EventApi - getEvents] Fetching events for application: ${application._id}`,
+        );
+
+        if (!application || !application.configuration?.dataDog) {
+            AppLogger.error(
+                `[EventApi - getEvents] Application or DataDog configuration is missing`,
+            );
+            return [];
+        }
+
+        const dateStartTimeStamp = formatStringToTimeStamp(dateStartStr, 'ms');
+        const dateEndTimeStamp = formatStringToTimeStamp(dateEndStr, 'ms');
+
+        const dataDogEvents = await fetchDataDogEvents({
+            dataDogConfig: application.configuration.dataDog,
+            dateStartTimeStamp,
+            dateEndTimeStamp,
+        });
+
+        const convertedEvents = convertDataDogEventsToMonitoringEvents({
+            dataDogEvents,
+            dateStartTimeStamp,
+            dateEndTimeStamp,
+        });
+
+        AppLogger.info(
+            `[EventApi - getEvents] Events fetched successfully: ${convertedEvents.length}`,
+        );
+
+        return convertedEvents;
+    } catch (error) {
+        AppLogger.error(
+            `[EventApi - getEvents] An exception occurred while fetching events: ${error}`,
+        );
+        return [];
+    }
+};
+```
+
+### ⚠️ Configuration Update  
+
+If your monitoring platform requires API keys or additional configurations, make sure to:  
+- Store them in the database under the `configuration` column.  
+- Update the schema in [`ApplicationModel.ts`](https://github.com/ekino/v6y/blob/07f773377487a6cb4614361039339391d549be84/v6y-libs/core-logic/src/database/models/ApplicationModel.ts).  
+
+---
+
 ## 👥 **Contribution Guide**
 
 1.  Check [GitHub Issues](https://github.com/ekino/v6y/issues) for `good first issue` or `help wanted` tags.
