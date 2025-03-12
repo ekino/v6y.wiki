@@ -467,7 +467,7 @@ This ensures:
 
 ---
 
-## 🔍 Interaction with Monitoring Events  
+## 📈 Interaction with Monitoring Events  
 
 Vitality uses DataDog to collect monitoring events. However, you can easily integrate your own monitoring platform by following these steps:  
 
