@@ -1,4 +1,4 @@
-# Model Context Provider for Figma in project
+# Vitality Model Context Provider for Figma in project
 
 - You need to follow this [link](https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server) guide if you wish to integrate the MCP server of Figma in the project.
 
