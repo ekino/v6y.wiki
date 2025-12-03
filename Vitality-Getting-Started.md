@@ -38,8 +38,8 @@ This page provides a comprehensive guide to setting up, installing, and working 
 
 ### Prerequisites
 
-1. Install **PostgreSQL** for your [OS](https://postgresapp.com/downloads.html).
-2. Install **pgAdmin 4** for your [OS](https://www.pgadmin.org/download/).
+1. Install **PostgreSQL** for your [OS](https://postgresapp.com/downloads.html). (optional if you use Docker)
+2. Install **pgAdmin 4** for your [OS](https://www.pgadmin.org/download/). (optional if you use Docker)
 3. Install **Node.js** using nvm (minimum version **22.11.0**).
 4. Install **pnpm** using:
    ```bash
@@ -49,7 +49,24 @@ This page provides a comprehensive guide to setting up, installing, and working 
 
 ---
 
-### 🗄️ Database Configuration
+### 🗄️ Database Configuration (with Docker)
+
+- Make sure you have set your `.env` variables correctly
+
+```
+# Database
+PSQL_DB_HOST=localhost
+PSQL_DB_NAME=v6y_database
+PSQL_DB_USER=admin
+PSQL_DB_PASSWORD=admin
+PSQL_DB_PORT=5432
+```
+
+- Open your terminal and run `docker compose up v6y-database -d`
+- To check if your database is up and running, you can either connect to it using a database management tool like Dbeaver or 
+`docker exec -it v6y-database mysql -u **<db_user_placeholder>** -p **<db_password_placeholder>** -D **<db_name_placeholder>** -e "SHOW TABLES;"`
+
+### 🗄️ Database Configuration (Manual way)
 
 #### 1. Create a Role in PostgreSQL
 
