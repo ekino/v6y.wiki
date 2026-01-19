@@ -14,3 +14,12 @@ Make sure to have the "Development" environment selected on Bruno to have the te
 <br>
 
 <img width="250" height="auto" alt="Screenshot 2026-01-19 at 11 32 58" src="https://github.com/user-attachments/assets/6a3d45a0-9231-4044-a1c9-ce7f29efafaf" />
+
+## Authenticate with the route /login
+
+In order to use the other endpoints, you need first to login using the correct endpoint <br>
+<img width="1000" height="auto" alt="Screenshot 2026-01-19 at 11 56 23" src="https://github.com/user-attachments/assets/2972869b-27e4-48c3-b93e-a38d798a8bf2" />
+
+<br>
+
+Now the auth_token is set in the global variables and will be used by the other endpoints.
